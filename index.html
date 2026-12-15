@@ -1,6 +1,41 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
+  <meta name="apple-mobile-web-app-title" content="Xmas Trip">
+<script>
+(function () {
+  var size = 180;
+  var canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  var ctx = canvas.getContext('2d');
+
+  // Background color
+  ctx.fillStyle = '#B3202A';
+  ctx.fillRect(0, 0, size, size);
+
+  // Christmas tree emoji
+  ctx.font = '125px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('\u{1F384}', size / 2, size / 2 + 6);
+
+  var icon = canvas.toDataURL('image/png');
+
+  // Home screen icon and browser tab icon
+  ['apple-touch-icon', 'icon'].forEach(function (rel) {
+    var link = document.createElement('link');
+    link.rel = rel;
+    link.href = icon;
+    document.head.appendChild(link);
+  });
+
+  // Logo on the page
+  document.addEventListener('DOMContentLoaded', function () {
+    var logo = document.getElementById('trip-logo');
+    if (logo) logo.src = icon;
+  });
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -101,6 +136,7 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;min-heigh
 </style>
 </head>
 <body>
+  <img id="trip-logo" alt="Christmas tree logo" width="80" height="80" style="border-radius:18px">
 <main id="app"></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <dialog id="sheet" aria-labelledby="st"></dialog>
