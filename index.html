@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>聖誕新年之旅 2026–27</title>
+<style>
+:root{--bg:#edf2f4;--card:#fff;--ink:#14293a;--mute:#566b7a;--line:#d3dde3;--pine:#17614a;--pine-soft:#dcefe7;--red:#b3261e;--red-soft:#fbe6e4;--head:#12303f}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a22;--card:#172731;--ink:#e8f0f3;--mute:#9db1bd;--line:#2b3f4b;--pine:#7fd1b1;--pine-soft:#1c3d33;--red:#ffb4ab;--red-soft:#4a211e;--head:#0a141a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif}
+header{background:var(--head);color:#fff;padding:28px 16px 22px}
+header div,main{max-width:760px;margin:auto}
+h1{margin:0;font-size:1.6rem;line-height:1.3}
+header p{margin:6px 0 0;color:#c4d5de}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:center}
+nav a{flex:1;max-width:150px;text-align:center;padding:13px 2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover,nav a:focus-visible{background:var(--pine-soft)}
+main{padding:8px 14px 60px}
+section{scroll-margin-top:56px;padding-top:20px}
+h2{font-size:1.3rem;margin:8px 0 12px}
+h3{font-size:1.02rem;margin:20px 0 6px;color:var(--pine)}
+details,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;scroll-margin-top:60px}
+.card{padding:12px 14px}
+details.today{border:2px solid var(--pine)}
+summary{cursor:pointer;padding:13px 14px;display:flex;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+.date{font-size:1.35rem;font-weight:700;min-width:66px;font-variant-numeric:tabular-nums}
+.sum small,.card small{color:var(--mute);display:block}
+.body{padding:0 14px 12px}
+.box{border-radius:8px;padding:8px 11px;margin-bottom:8px;background:var(--pine-soft)}
+.box.warn{background:var(--red-soft)}
+.row{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.time{font-weight:700;font-variant-numeric:tabular-nums}
+.go{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.go a{font-size:.88rem;padding:6px 11px;border:1px solid var(--pine);border-radius:7px;color:var(--pine);text-decoration:none}
+.ck{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#17614a}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.note{color:var(--mute);font-size:.92rem}
+</style>
+</head>
+<body>
+<header><div>
+<h1>布拉格・維也納・薩爾斯堡・慕尼黑</h1>
+<p>2026年12月25日至2027年1月3日</p>
+</div></header>
+<nav>
+<a href="#plan">行程</a><a href="#shop">超市</a><a href="#food">餐單</a><a href="#pack">清單</a><a href="#places">地點</a>
+</nav>
+<main>
+<section id="plan"><h2>每日行程</h2><div id="days"></div></section>
+<section id="shop"><h2>超市開關時間</h2><div id="shops"></div>
+<p class="note">假日時間可能更改，出門前請按地圖查看當日時間。</p></section>
+<section id="food"><h2>餐單</h2><div id="meals"></div></section>
+<section id="pack"><h2>準備清單</h2><p class="note" id="count"></p>
+<p class="note">剔選記錄只存在你自己的手機，不會同步給其他人。</p><div id="lists"></div></section>
+<section id="places"><h2>重要地點</h2><div id="spots"></div>
+<h3>緊急電話</h3>
+<div class="card"><a href="tel:112">112</a> 歐盟緊急求助<small>警察、救護、消防</small></div>
+<div class="card"><a href="tel:+8521868">+852 1868</a> 香港入境處求助熱線<small>24 小時，協助在外香港居民</small></div>
+</section>
+</main>
+<script>
+// 住宿地址：要更改時只改這裡
+const PRG="Strakonická 948/1, Praha 5",VIE="Limehome Vienna Vivenotgasse, Vivenotgasse 65, 1120 Wien",
+SZG="Überfuhrstraße 3, 5020 Salzburg",MUC="Stay KooooK Munich City, Schützenstraße 9, 80335 München";
+
+// 每項格式：[時間, 內容, Google Maps 搜尋字眼（可留空）]
+const DAYS=[
+{d:"2026-12-25",w:"五",city:"布拉格 Prague",t:"抵達，慢慢適應",dinner:"香港食材：白飯、豆豉鯪魚、紫菜湯",shop:"大型超市休息",items:[
+["06:40","抵達機場，EES 打指紋和拍照","Václav Havel Airport Prague"],
+["約 08:30","可先放行李：100 號巴士 → Zličín → 地鐵 B 線 → Anděl",PRG],
+["","不可先放：Airport Express 巴士到總站寄存行李","Praha hlavní nádraží"],
+["10:00","查理士橋 Charles Bridge、早餐","Charles Bridge, Prague"],
+["12:00","老城廣場市集、天文鐘（12:00–22:00）","Old Town Square, Prague"],
+["15:00","入住休息",PRG],
+["18:30","在家晚餐，早睡"]]},
+{d:"2026-12-26",w:"六",city:"布拉格 Prague",t:"城堡及小城區",dinner:"Andělský pivovar 18:30，已訂位",shop:"大型超市休息",items:[
+["09:30","布拉格城堡、聖維特大教堂","Prague Castle"],
+["12:30","小城區 Malá Strana 午餐","Malá Strana, Prague"],
+["14:00","佩特辛山 Petřín 看全景","Petřín Lookout Tower, Prague"],
+["16:00","瓦茨拉夫廣場市集","Wenceslas Square, Prague"],
+["18:30","晚餐：Andělský pivovar（已訂位）","Andělský pivovar, Lidická 337/30, Praha 5"]]},
+{d:"2026-12-27",w:"日",city:"布拉格 → 維也納 Vienna",t:"火車 13:05",warn:"維也納星期日大部分超市休息，先在布拉格買晚餐和早餐。",dinner:"番茄香腸意粉、沙律",shop:"布拉格照常，維也納休息",items:[
+["09:30","退房（最遲 10:00）"],
+["10:15","總站寄存行李，附近散步。先核對車票出發站","Praha hlavní nádraží"],
+["11:45","買晚餐和翌日早餐","Billa, Praha hlavní nádraží"],
+["12:35","取行李，上月台"],
+["13:05","開車，約 4 小時到 Wien Meidling","Bahnhof Wien Meidling"],
+["約 17:45","入住 Limehome，煮晚餐",VIE],
+["20:00","可選：環城大道看燈飾","Ringstraße, Wien"]]},
+{d:"2026-12-28",w:"一",city:"維也納 Vienna",t:"美泉宮",dinner:"煎豬扒或雞扒、炒菜、薯仔",shop:"建議 19:00 前買完兩日餸",items:[
+["09:30","美泉宮（先訂時段）","Schönbrunn Palace, Vienna"],
+["12:30","美泉宮市集午餐","Christmas Market Schönbrunn Palace"],
+["14:30","Café Dommayer 吃蛋糕","Café Dommayer, Wien"],
+["17:00","超市買兩日餸","supermarket near Vivenotgasse 65, Wien"],
+["晚上","可選：音樂會或歌劇"]]},
+{d:"2026-12-29",w:"二",city:"布拉提斯拉瓦 Bratislava",t:"一日遊，帶護照",dinner:"即食麵加蛋、菜、吞拿魚",shop:"一般照常營業",items:[
+["09:00","由維也納總站乘火車，約 1 小時","Wien Hauptbahnhof"],
+["11:00","老城、米歇爾門","Michael's Gate, Bratislava"],
+["12:30","主廣場市集午餐（10:00–22:00）","Hlavné námestie, Bratislava"],
+["14:00","布拉提斯拉瓦城堡","Bratislava Castle"],
+["15:30","藍色教堂","Blue Church, Bratislava"],
+["約 17:00","乘火車回維也納","Bratislava hlavná stanica"]]},
+{d:"2026-12-30",w:"三",city:"維也納 Vienna",t:"《吻》及老城",dinner:"Gasthaus Alt Wien 19:00，待訂位",shop:"一般照常營業",items:[
+["10:00","上貝維德雷宮，克里姆特《吻》","Upper Belvedere, Vienna"],
+["13:00","聖斯蒂芬大教堂、老城午餐","St. Stephen's Cathedral, Vienna"],
+["15:30","普拉特摩天輪","Wiener Riesenrad, Vienna"],
+["19:00","晚餐：Gasthaus Alt Wien（待訂位）","Gasthaus Alt Wien, Koflergasse 26, 1120 Wien"],
+["","後備：Gasthaus Krapf，近住宿","Gasthaus Krapf, Wien Meidling"]]},
+{d:"2026-12-31",w:"四",city:"薩爾斯堡 Salzburg",t:"火車 10:38，除夕煙花",warn:"09:40 前要出門。到達後即買除夕、元旦和 1/2 早餐。",dinner:"在家簡易火鍋，再出門看煙花",shop:"多數 15:00–17:00 關門",items:[
+["09:40","退房，Meidling 乘 U6 到 Westbahnhof","Wien Westbahnhof"],
+["10:38","開車，約 13:08 到達","Salzburg Hauptbahnhof"],
+["13:15","火車站 Spar 買齊食物","SPAR, Salzburg Hauptbahnhof"],
+["14:30","到 Airbnb",SZG],
+["15:45","兒童煙花，16:00 要塞鳴槍","Kapitelplatz, Salzburg"],
+["18:30","在家火鍋",SZG],
+["22:30","回老城，先查夜間巴士","Residenzplatz, Salzburg"],
+["00:00","大教堂鐘聲、要塞煙花","Kapitelplatz, Salzburg"]]},
+{d:"2027-01-01",w:"五",city:"薩爾斯堡 Salzburg",t:"國王湖或市內",dinner:"白飯、番茄炒蛋、剩餘罐頭",shop:"一般休息，火車站 Spar 08:00–23:00",items:[
+["約 10:00","天氣好：840 號巴士，只收現金。先查元旦班次","Salzburg Hauptbahnhof"],
+["","國王湖船，最後去程 15:30，最後回程 16:20","Königssee Seelände, Schönau am Königssee"],
+["","天氣差：薩爾斯堡要塞","Hohensalzburg Fortress"],
+["","米拉貝爾花園","Mirabell Gardens, Salzburg"],
+["","市集最後一日（11:00–18:00）","Salzburger Christkindlmarkt, Domplatz"]]},
+{d:"2027-01-02",w:"六",city:"慕尼黑 Munich",t:"火車 11:05",dinner:"Augustiner Bräustuben 18:00，待訂位",shop:"一般至 20:00，買翌日早餐",items:[
+["10:10","退房出發","Salzburg Hauptbahnhof"],
+["11:05","開車到慕尼黑","München Hauptbahnhof"],
+["13:15","到 Stay KooooK 放行李",MUC],
+["14:00","瑪利恩廣場、聖母教堂","Marienplatz, Munich"],
+["15:30","穀物市場 Viktualienmarkt","Viktualienmarkt, Munich"],
+["17:00","買早餐，查看翌日 S-Bahn 工程"],
+["18:00","晚餐：Augustiner Bräustuben（待訂位）","Augustiner Bräustuben, Landsberger Straße 19, München"]]},
+{d:"2027-01-03",w:"日",city:"回程",t:"10:30 起飛",warn:"06:30 出門，超市休息，前一晚買好早餐。",dinner:"機上",shop:"休息",items:[
+["06:30","乘 S8 或 S1，約 40–45 分鐘","München Hauptbahnhof"],
+["07:30","到達機場，預留 EES 出境時間","Munich Airport"],
+["10:30","起飛"]]}
+];
+
+const SHOPS=[
+["12/25 布拉格","大型超市休息。總站 Billa 可能休息，不要依賴。","Billa, Praha hlavní nádraží"],
+["12/26 布拉格","大型超市休息。總站 Billa 可能短時間營業。","Billa, Praha hlavní nádraží"],
+["12/27 布拉格","照常。總站 Billa 星期日 07:00–23:00。","Billa, Praha hlavní nádraží"],
+["12/27 維也納","一般休息。Westbahnhof Billa 05:30–23:00。","Billa Minimarkt, Wien Westbahnhof"],
+["12/27 維也納","Hauptbahnhof Interspar pronto 06:00–23:00。","Interspar pronto, Wien Hauptbahnhof"],
+["12/28–30 維也納","一般約 07:15–19:45（估計）。","supermarket near Vivenotgasse 65, Wien"],
+["12/31 薩爾斯堡","Hofer、多數 Spar 15:00，Lidl 16:00，Billa 17:00 關門。火車站 Spar 平日至 23:00，除夕或縮短。","SPAR, Salzburg Hauptbahnhof"],
+["1/1 薩爾斯堡","一般休息。火車站 Spar 假日 08:00–23:00。","SPAR, Salzburg Hauptbahnhof"],
+["1/2 慕尼黑","一般至 20:00。","supermarket near Schützenstraße 9, München"],
+["1/3 慕尼黑","星期日休息，火車站和機場有商店。",""]
+];
+
+const LISTS=[
+["盡快訂或辦",["布拉格 Airbnb：提早入住或寄存行李","薩爾斯堡 Airbnb：入住時間、廚房、夜間交通","訂 Gasthaus Alt Wien 12/30 19:00","訂 Augustiner Bräustuben 1/2 18:00","美泉宮時段門票","貝維德雷宮時段門票","旅遊保險 4 份","eSIM 4 份","所有火車票離線截圖"]],
+["香港買：食物",["微波白飯 10 盒","即食麵 14 包（無肉）","豆豉鯪魚 3 罐","吞拿魚或沙甸魚 3 罐","素湯或味噌湯 8 包","即食燕麥 8 包（不含奶粉）","粉絲、紫菜、冬菇、榨菜","豉油、麻油、蠔油小瓶（寄艙）","檢查：沒有午餐肉、臘腸、肉乾、奶粉"]],
+["香港買：共用",["歐洲轉換插頭 4 個","拖板 1 條","暖包約 30 片","感冒、止痛、止瀉、胃藥","膠布、消毒用品","筷子 4 對","食物盒、密實袋","環保購物袋 2–3 個","洗碗海綿、少量洗潔精","行李磅","少量歐元及捷克克朗"]],
+["每人衣物",["羽絨或厚外套","發熱內衣 3–4 套","毛衣或抓毛 2 件","長褲 2–3 條","內衣褲 7 套","襪 6 對，包括厚襪 2 對","防水防滑鞋","觸控手套、冷帽、頸巾","睡衣、拖鞋","較整齊衣服一套（音樂會）","摺遮"]],
+["每人隨身",["護照及電子副本","信用卡及少量現金","尿袋最多 2 個，必須手提","電話、充電線","處方藥及醫生紙","水樽（過安檢前倒空）","眼鏡或隱形眼鏡用品","潤唇膏、潤手霜、面霜"]],
+["女士",["衛生用品","保暖襪褲","卸妝及護膚用品","髮夾、橡筋"]],
+["男士",["鬚刨及充電器","獨立刀片放寄艙"]]
+];
+
+const SPOTS=[
+["住宿",[["布拉格 Airbnb","12/25–27",PRG],["維也納 Limehome","12/27–31，15:00 入住，11:00 退房",VIE],["薩爾斯堡 Airbnb","12/31–1/2",SZG],["慕尼黑 Stay KooooK","1/2–1/3",MUC]]],
+["餐廳",[["Andělský pivovar","12/26 18:30，已訂位","Andělský pivovar, Lidická 337/30, Praha 5"],["Gasthaus Alt Wien","12/30，待訂位","Gasthaus Alt Wien, Koflergasse 26, 1120 Wien"],["Augustiner Bräustuben","1/2，待訂位","Augustiner Bräustuben, Landsberger Straße 19, München"]]],
+["住宿附近超市",[["布拉格","查看即時營業時間","supermarket near "+PRG],["維也納","查看即時營業時間","supermarket near Vivenotgasse 65, Wien"],["薩爾斯堡","查看即時營業時間","supermarket near "+SZG],["慕尼黑","查看即時營業時間","supermarket near Schützenstraße 9, München"]]]
+];
+
+const $=id=>document.getElementById(id);
+const go=q=>{if(!q)return"";const e=encodeURIComponent(q);
+return `<span class="go"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${e}">📍 地圖</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${e}&travelmode=transit">🚇 路線</a></span>`};
+const card=(a,b,q)=>`<div class="card"><strong>${a}</strong><small>${b}</small>${go(q)}</div>`;
+
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const live=DAYS.some(x=>x.d===today);
+$("days").innerHTML=DAYS.map((x,i)=>{
+const [,m,d]=x.d.split("-"),now=x.d===today;
+return `<details id="d${x.d}" class="${now?"today":""}" ${now||(!live&&i===0)?"open":""}>
+<summary><span class="date">${+m}/${+d}</span><span class="sum"><strong>${x.city}</strong><small>星期${x.w}｜${x.t}${now?"｜今日":""}</small></span></summary>
+<div class="body">${x.warn?`<div class="box warn">⚠️ ${x.warn}</div>`:""}
+<div class="box">🍽️ ${x.dinner}<br>🛒 ${x.shop}</div>
+${x.items.map(([t,s,q])=>`<div class="row"><span class="time">${t}</span><div>${s}${go(q)}</div></div>`).join("")}
+</div></details>`}).join("");
+$("shops").innerHTML=SHOPS.map(s=>card(...s)).join("");
+$("meals").innerHTML=DAYS.slice(0,-1).map(x=>{const [,m,d]=x.d.split("-");return card(`${+m}/${+d} 晚餐`,x.dinner,"")}).join("");
+$("spots").innerHTML=SPOTS.map(([g,a])=>`<h3>${g}</h3>`+a.map(s=>card(...s)).join("")).join("");
+$("lists").innerHTML=LISTS.map(([g,a])=>`<h3>${g}</h3>`+a.map(t=>`<label class="ck"><input type="checkbox" data-k="${g}:${t}"><span>${t}</span></label>`).join("")).join("");
+
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("trip2026")||"{}")}catch(e){}
+const boxes=[...document.querySelectorAll(".ck input")];
+const count=()=>$("count").textContent=`已完成 ${boxes.filter(b=>b.checked).length} / ${boxes.length}`;
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.onchange=()=>{saved[b.dataset.k]=b.checked;
+try{localStorage.setItem("trip2026",JSON.stringify(saved))}catch(e){}count()}});
+count();
+if(live&&!location.hash)$("d"+today).scrollIntoView();
+</script>
+</body>
+</html>
